@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>スマートロックベース 取り付け説明書</title>
+<meta name="description" content="Hobby 495UL のドアに SwitchBot ロック Ultra をチャイルドロック付きで付ける台の、写真付きの取り付け手順。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+/* Layout: one readable column (max 760px). Each step is a numbered row: words first, then photos; on wide screens the words sit left of the photos. Print: A4, words left (60mm) and photos right. */
+:root {
+  --bg: #f4f6f7;
+  --surface: #ffffff;
+  --ink: #1b2126;
+  --muted: #56626c;
+  --line: #d9dfe4;
+  --accent: #c8440d;
+  --accent-ink: #ffffff;
+  --warn: #a8281c;
+  --warn-bg: #fcefec;
+  --pend: #ffe27a;
+  --pend-ink: #4d3a00;
+  --band: #26313a;
+  --band-ink: #f4f6f7;
+  --mark: #ff3b30;
+  --mark-halo: #ffffff;
+  --scrim: rgba(12, 15, 18, 0.92);
+  --scrim-ink: #f4f6f7;
+  --font: "BIZ UDPGothic", "Yu Gothic UI", "Hiragino Sans", "Meiryo", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111518; --surface: #1a2025; --ink: #e6ebef; --muted: #9ba8b3; --line: #2b343c;
+    --accent: #ff8a4c; --accent-ink: #1a1206; --warn: #ff9a8f; --warn-bg: #2a1714;
+    --pend: #5c4700; --pend-ink: #ffe27a; --band: #2b353e; --band-ink: #e6ebef;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111518; --surface: #1a2025; --ink: #e6ebef; --muted: #9ba8b3; --line: #2b343c;
+  --accent: #ff8a4c; --accent-ink: #1a1206; --warn: #ff9a8f; --warn-bg: #2a1714;
+  --pend: #5c4700; --pend-ink: #ffe27a; --band: #2b353e; --band-ink: #e6ebef;
+  color-scheme: dark;
+}
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+}
+.wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 20px; }
+h1, h2 { text-wrap: balance; }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
+
+.top { display: grid; gap: 6px; }
+.eyebrow { margin: 0; font-size: 13px; letter-spacing: .06em; color: var(--muted); }
+.top h1 { margin: 0; font-size: clamp(24px, 6.2vw, 32px); line-height: 1.3; }
+.lede { margin: 0; }
+.hint { margin: 0; font-size: 14px; color: var(--muted); }
+
+.notice { background: var(--warn-bg); border: 1.5px solid var(--warn); border-radius: 10px; padding: 14px 18px; }
+.notice h2 { margin: 0 0 6px; font-size: 17px; color: var(--warn); }
+
+.parts { display: grid; gap: 12px; }
+@media (min-width: 600px) { .parts { grid-template-columns: 1.3fr 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; min-width: 0; }
+.card h2 { margin: 0 0 6px; font-size: 16px; }
+
+.part { display: grid; gap: 4px; }
+.band { margin: 8px 0 0; font-size: 17px; font-weight: 700; color: var(--band-ink); background: var(--band); padding: 6px 14px; border-radius: 6px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.step { display: grid; gap: 12px; padding-block: 16px; border-bottom: 1px solid var(--line); }
+@media (min-width: 680px) {
+  .step { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 20px; align-items: start; }
+  .step.text-only { grid-template-columns: minmax(0, 1fr); }
+}
+.say { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 4px; align-items: start; }
+.say.nobadge { grid-template-columns: minmax(0, 1fr); }
+.num {
+  grid-row: span 3; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink);
+  font-weight: 700; font-size: 16px; display: grid; place-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.lead { margin: 2px 0 0; font-size: 17px; font-weight: 700; line-height: 1.6; }
+.note { margin: 0; font-size: 14px; color: var(--muted); }
+mark.pend { background: var(--pend); color: var(--pend-ink); padding: 0 6px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; min-width: 0; }
+figure { margin: 0; display: grid; gap: 4px; min-width: 0; }
+figcaption { font-size: 13px; line-height: 1.45; color: var(--muted); }
+.ph {
+  display: block; position: relative; width: 100%; max-width: 100%; aspect-ratio: 3 / 4;
+  padding: 0; border: 0; border-radius: 8px; overflow: hidden;
+  background: var(--line); cursor: zoom-in;
+}
+.ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ph:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.marks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.marks .halo { fill: none; stroke: var(--mark-halo); stroke-width: 24; }
+.marks .ring { fill: none; stroke: var(--mark); stroke-width: 12; }
+.wait {
+  aspect-ratio: 3 / 4; max-width: 100%; border: 1.5px dashed var(--muted); border-radius: 8px;
+  display: grid; place-items: center; text-align: center; padding: 8px;
+  font-size: 13px; color: var(--muted);
+}
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 13px; color: var(--muted); }
+.foot p { margin: 0; }
+
+.lb {
+  position: fixed; inset: 0; z-index: 20; background: var(--scrim);
+  display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center; gap: 12px;
+  padding-top: max(16px, env(safe-area-inset-top, 0px));
+  padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.lb-slot { width: min(100%, calc((100vh - 120px) * 0.75)); }
+@supports (height: 100dvh) { .lb-slot { width: min(100%, calc((100dvh - 120px) * 0.75)); } }
+.lb-slot .ph { cursor: zoom-out; border-radius: 10px; }
+.lb-close {
+  font: inherit; font-weight: 700; color: var(--scrim-ink); background: transparent;
+  border: 1.5px solid var(--scrim-ink); border-radius: 999px; padding: 6px 22px; cursor: pointer;
+}
+.lb-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+@media print {
+  @page { size: A4; margin: 11mm 12mm 12mm; }
+  :root:root:root {
+    --bg: #ffffff; --surface: #ffffff; --ink: #1f2328; --muted: #59636e; --line: #d8dee4;
+    --accent: #e8590c; --accent-ink: #ffffff; --warn: #b42318; --warn-bg: #fef3f2;
+    --pend: #ffe066; --pend-ink: #5c4400; --band: #24292f; --band-ink: #ffffff;
+    color-scheme: light;
+  }
+  html { padding: 0; }
+  body {
+    padding: 0; font-size: 10.5pt; line-height: 1.55;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .wrap { max-width: none; gap: 3.5mm; }
+  .hint, .lb { display: none !important; }
+  .top { gap: .8mm; border-bottom: 2.5px solid var(--ink); padding-bottom: 2.5mm; }
+  .eyebrow { font-size: 8.5pt; }
+  .top h1 { font-size: 18pt; }
+  .lede { font-size: 10pt; color: var(--muted); }
+  .notice { padding: 2.5mm 4mm; border-radius: 2mm; }
+  .notice h2, .card h2 { font-size: 12pt; margin-bottom: 1.5mm; }
+  .parts { grid-template-columns: 1.25fr 1fr; gap: 3.5mm; }
+  .card { padding: 2.5mm 4mm; border-radius: 2mm; }
+  .part { gap: 0; }
+  .band { font-size: 12pt; padding: 1.2mm 4mm; margin-top: 1mm; border-radius: 1.5mm; break-after: avoid; }
+  .step { grid-template-columns: 60mm minmax(0, 1fr); gap: 4mm; padding-block: 3mm; break-inside: avoid; }
+  .step.text-only { grid-template-columns: minmax(0, 1fr); }
+  .say { column-gap: 2mm; }
+  .num { width: 7.5mm; height: 7.5mm; font-size: 11pt; }
+  .lead { font-size: 11pt; margin-top: 0; }
+  .note { font-size: 9.5pt; }
+  mark.pend { font-size: 9pt; }
+  .photos { display: flex; gap: 2.5mm; }
+  figure { width: 38mm; flex: none; }
+  .ph, .wait { width: 38mm; height: 50.67mm; aspect-ratio: auto; border-radius: 1.5mm; }
+  figcaption { font-size: 8pt; line-height: 1.3; }
+  .foot { font-size: 8.5pt; padding-top: 2mm; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">mono labo ・ 下書き 2026-12-01</p>
+  <h1>スマートロックベース 取り付け説明書</h1>
+  <p class="lede">Hobby 495UL のドアに、SwitchBot ロック Ultra をチャイルドロック付きで取り付けます。</p>
+  <p class="hint">写真はタップすると大きく見られます。<mark class="pend">確認中</mark> は、まだ決まっていない所です。</p>
+</header>
+
+<section class="notice" aria-labelledby="notice-h">
+  <h2 id="notice-h">はじめにお読みください</h2>
+  <ul>
+    <li>この台は、3Dプリントで作った手作りの品です。たまに、最後まで解錠しきれないことがあります。外に出るときは、必ず鍵を持って出てください。</li>
+    <li>動きがおかしいときは、まず SwitchBot アプリで校正し直してください。</li>
+    <li>写真は 495UL のドアで撮りました。540UL はドアの開きが左右逆なので、左右を入れ替えて見てください。</li>
+  </ul>
+</section>
+
+<div class="parts">
+  <section class="card" aria-labelledby="parts-h">
+    <h2 id="parts-h">使う部品</h2>
+    <ul>
+      <li>台（リングとアーチ）</li>
+      <li>台のカバー</li>
+      <li>固定パーツ（真ちゅうのナットが3つ入っています）</li>
+      <li>サムターンの部品（先に金属の四角い軸があります）</li>
+      <li>ねじ：M2×6 を3本、M2×10 を3本、バックネジを3本</li>
+    </ul>
+  </section>
+  <section class="card" aria-labelledby="tools-h">
+    <h2 id="tools-h">用意するもの</h2>
+    <ul>
+      <li>SwitchBot ロック Ultra（お手持ちのもの）</li>
+      <li>プラスドライバー（細いもの）</li>
+    </ul>
+  </section>
+</div>
+
+<section class="part" aria-labelledby="s-desk">
+  <h2 class="band" id="s-desk">机の上で（本体の準備）</h2>
+  <ol class="steps" role="list">
+    <li class="step">
+      <div class="say">
+        <span class="num">1</span>
+        <p class="lead">本体の前カバーを外して、電池を取り出します。</p>
+      </div>
+      <div class="photos">
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：前カバーと電池を外したところ"><img src="img/p11.jpg" alt="SwitchBot ロック Ultra から前カバーと電池を外したところ" loading="lazy"></button>
+          <figcaption>前カバーと電池を外したところ</figcaption>
+        </figure>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="say">
+        <span class="num">2</span>
+        <p class="lead">本体の裏の、オレンジのパーツを外します。</p>
+        <p class="note">裏の赤い両面テープは使いません。はく離紙は貼ったままにします。</p>
+      </div>
+      <div class="photos">
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：オレンジのパーツを外したところ"><img src="img/p09.jpg" alt="本体の裏。オレンジのパーツを外したところ" loading="lazy"></button>
+          <figcaption>オレンジのパーツを外したところ</figcaption>
+        </figure>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="say">
+        <span class="num">3</span>
+        <p class="lead">固定パーツを本体の裏に当てて、電池の入っていた所から、ねじ3本で締めます。</p>
+        <p class="note">ねじ：<mark class="pend">確認中</mark></p>
+      </div>
+      <div class="photos">
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：固定パーツ"><img src="img/p10.jpg" alt="固定パーツ。真ちゅうのナットが3つある" loading="lazy">
+            <svg class="marks" viewBox="0 0 1500 2000" preserveAspectRatio="none" aria-hidden="true">
+              <circle class="halo" cx="505" cy="690" r="80"/><circle class="ring" cx="505" cy="690" r="80"/>
+              <circle class="halo" cx="884" cy="675" r="80"/><circle class="ring" cx="884" cy="675" r="80"/>
+              <circle class="halo" cx="712" cy="892" r="80"/><circle class="ring" cx="712" cy="892" r="80"/>
+            </svg></button>
+          <figcaption>固定パーツ（○が真ちゅうのナット）</figcaption>
+        </figure>
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：電池の所から締める"><img src="img/p01.jpg" alt="電池を外した所に細いドライバーを入れて、ねじを締めている" loading="lazy"></button>
+          <figcaption>電池の所から締める</figcaption>
+        </figure>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="part" aria-labelledby="s-door">
+  <h2 class="band" id="s-door">ドアで</h2>
+  <ol class="steps" role="list" start="4">
+    <li class="step">
+      <div class="say">
+        <span class="num">4</span>
+        <p class="lead">取っ手の丸い座に台を当てて、ねじ3本で留めます。</p>
+        <p class="note">ねじ：<mark class="pend">確認中</mark></p>
+      </div>
+      <div class="photos">
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：台をねじで留める"><img src="img/p02.jpg" alt="取っ手の丸い座に台を当てて、ねじを締めている" loading="lazy">
+            <svg class="marks" viewBox="0 0 1500 2000" preserveAspectRatio="none" aria-hidden="true">
+              <circle class="halo" cx="858" cy="930" r="80"/><circle class="ring" cx="858" cy="930" r="80"/>
+              <circle class="halo" cx="465" cy="1078" r="80"/><circle class="ring" cx="465" cy="1078" r="80"/>
+              <circle class="halo" cx="838" cy="1240" r="80"/><circle class="ring" cx="838" cy="1240" r="80"/>
+            </svg></button>
+          <figcaption>○がねじ</figcaption>
+        </figure>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="say">
+        <span class="num">5</span>
+        <p class="lead">台のカバーをかぶせて、ねじ2本で留めます。</p>
+        <p class="note">ねじ：<mark class="pend">確認中</mark></p>
+      </div>
+      <div class="photos">
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：台のカバーを留める"><img src="img/p03.jpg" alt="台のカバーをかぶせて、2か所をねじで留めたところ" loading="lazy">
+            <svg class="marks" viewBox="0 0 1500 2000" preserveAspectRatio="none" aria-hidden="true">
+              <circle class="halo" cx="448" cy="1058" r="70"/><circle class="ring" cx="448" cy="1058" r="70"/>
+              <circle class="halo" cx="978" cy="1050" r="70"/><circle class="ring" cx="978" cy="1050" r="70"/>
+            </svg></button>
+          <figcaption>○がねじ</figcaption>
+        </figure>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="say">
+        <span class="num">6</span>
+        <p class="lead">サムターンの部品の金属の軸を、取っ手の真ん中の四角い穴に、向きを合わせて差し込みます。</p>
+        <p class="note">差し込む時（手順5の台のカバーの前か、あとか）：<mark class="pend">確認中</mark></p>
+      </div>
+      <div class="photos">
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：部品の先の金属の軸"><img src="img/p14.jpg" alt="サムターンの部品の先。真ん中から金属の四角い軸が出ている" loading="lazy"></button>
+          <figcaption>部品の先（金属の軸）</figcaption>
+        </figure>
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：差し込む四角い穴"><img src="img/p02.jpg" alt="取っ手の真ん中の四角い穴" loading="lazy">
+            <svg class="marks" viewBox="0 0 1500 2000" preserveAspectRatio="none" aria-hidden="true">
+              <circle class="halo" cx="707" cy="1083" r="110"/><circle class="ring" cx="707" cy="1083" r="110"/>
+            </svg></button>
+          <figcaption>○の四角い穴に差す（手順4の写真）</figcaption>
+        </figure>
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：部品の反対側"><img src="img/p12.jpg" alt="サムターンの部品の反対側。長方形の溝がある" loading="lazy"></button>
+          <figcaption>部品の反対側</figcaption>
+        </figure>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="say">
+        <span class="num">7</span>
+        <p class="lead">本体を台にはめます。</p>
+        <p class="note">本体の回る部分の向きを、サムターンの部品に合わせるか：<mark class="pend">確認中</mark></p>
+      </div>
+      <div class="photos">
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：本体をはめる"><img src="img/p04.jpg" alt="本体を台にはめている" loading="lazy"></button>
+          <figcaption>本体をはめる</figcaption>
+        </figure>
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：はめる途中"><img src="img/p05.jpg" alt="本体を台にはめる途中" loading="lazy"></button>
+          <figcaption>はめる途中</figcaption>
+        </figure>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="say">
+        <span class="num">8</span>
+        <p class="lead">本体を、左・上・右の3か所のねじで台に留めます。</p>
+        <p class="note">ねじ：<mark class="pend">確認中</mark></p>
+      </div>
+      <div class="photos">
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：左のねじ"><img src="img/p06.jpg" alt="本体の左側のねじを締めている" loading="lazy"></button>
+          <figcaption>左</figcaption>
+        </figure>
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：上のねじ"><img src="img/p07.jpg" alt="本体の上のねじを締めている" loading="lazy"></button>
+          <figcaption>上</figcaption>
+        </figure>
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：横から見たところ"><img src="img/p08.jpg" alt="本体の横のねじを締めているところを横から見た" loading="lazy"></button>
+          <figcaption>横から見たところ</figcaption>
+        </figure>
+      </div>
+    </li>
+
+    <li class="step text-only">
+      <div class="say">
+        <span class="num">9</span>
+        <p class="lead">電池を入れて、本体の前カバーを戻します。</p>
+      </div>
+    </li>
+
+    <li class="step text-only">
+      <div class="say">
+        <span class="num">10</span>
+        <p class="lead">SwitchBot アプリで、ロックの校正をします。</p>
+        <p class="note">やり方は、SwitchBot の説明書のとおりです。</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="part" aria-labelledby="s-child">
+  <h2 class="band" id="s-child">チャイルドロックの使い方</h2>
+  <div class="step">
+    <div class="say nobadge">
+      <p class="lead">台の横のツマミを45度回すと、チャイルドロックのオン・オフが切り替わります。</p>
+      <p class="note">オンにすると取っ手が回らなくなり、子どもがドアを開けられなくなります。</p>
+    </div>
+    <div class="photos">
+      <div class="wait">ツマミのオン・オフの写真<br>（届いたら入れます）</div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>黄色の「確認中」は、決まりしだい直します。</p>
+  <p>mono labo</p>
+</footer>
+
+</div>
+
+<div id="lb" class="lb" hidden role="dialog" aria-modal="true" aria-label="写真を大きく見る">
+  <div id="lb-slot" class="lb-slot"></div>
+  <button id="lb-close" class="lb-close" type="button">閉じる</button>
+</div>
+
+<script>
+(() => {
+  const lb = document.getElementById('lb');
+  const slot = document.getElementById('lb-slot');
+  const closeBtn = document.getElementById('lb-close');
+  let opener = null;
+  const close = () => {
+    lb.hidden = true;
+    slot.replaceChildren();
+    if (opener) opener.focus();
+  };
+  document.querySelectorAll('.photos .ph').forEach((ph) => {
+    ph.addEventListener('click', () => {
+      opener = ph;
+      const copy = ph.cloneNode(true);
+      copy.removeAttribute('aria-label');
+      copy.setAttribute('tabindex', '-1');
+      slot.replaceChildren(copy);
+      lb.hidden = false;
+      closeBtn.focus();
+    });
+  });
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !lb.hidden) close();
+  });
+})();
+</script>
+
+</body>
+</html>
