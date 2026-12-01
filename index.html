@@ -76,6 +76,11 @@ ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; }
 @media (min-width: 600px) { .parts { grid-template-columns: 1.3fr 1fr; } }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; min-width: 0; }
 .card h2 { margin: 0 0 6px; font-size: 16px; }
+ul.plain { list-style: none; padding-left: 0; }
+.parts-fig { grid-column: 1 / -1; }
+.ph.wide { aspect-ratio: 4 / 3; }
+.marks .pin circle { fill: var(--mark); stroke: var(--mark-halo); stroke-width: 10; }
+.marks .pin text { fill: var(--mark-halo); font-family: var(--font); font-size: 64px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
 
 .part { display: grid; gap: 4px; }
 .band { margin: 8px 0 0; font-size: 17px; font-weight: 700; color: var(--band-ink); background: var(--band); padding: 6px 14px; border-radius: 6px; }
@@ -131,6 +136,8 @@ figcaption { font-size: 13px; line-height: 1.45; color: var(--muted); }
 }
 .lb-slot { width: min(100%, calc((100vh - 120px) * 0.75)); }
 @supports (height: 100dvh) { .lb-slot { width: min(100%, calc((100dvh - 120px) * 0.75)); } }
+.lb-slot.wide { width: min(100%, calc((100vh - 120px) * 1.3333)); }
+@supports (height: 100dvh) { .lb-slot.wide { width: min(100%, calc((100dvh - 120px) * 1.3333)); } }
 .lb-slot .ph { cursor: zoom-out; border-radius: 10px; }
 .lb-close {
   font: inherit; font-weight: 700; color: var(--scrim-ink); background: transparent;
@@ -174,6 +181,8 @@ figcaption { font-size: 13px; line-height: 1.45; color: var(--muted); }
   .photos { display: flex; gap: 2.5mm; }
   figure { width: 38mm; flex: none; }
   .ph, .wait { width: 38mm; height: 50.67mm; aspect-ratio: auto; border-radius: 1.5mm; }
+  figure.parts-fig { width: auto; }
+  .ph.wide { width: 110mm; height: 82.5mm; }
   figcaption { font-size: 8pt; line-height: 1.3; }
   .foot { font-size: 8.5pt; padding-top: 2mm; }
 }
@@ -202,13 +211,14 @@ figcaption { font-size: 13px; line-height: 1.45; color: var(--muted); }
 <div class="parts">
   <section class="card" aria-labelledby="parts-h">
     <h2 id="parts-h">使う部品</h2>
-    <ul>
-      <li>台（リングとアーチ）</li>
-      <li>台のカバー</li>
-      <li>固定パーツ（真ちゅうのナットが3つ入っています）</li>
-      <li>サムターンの部品（先に金属の四角い軸があります）</li>
-      <li>ねじ：M2×6 を3本、M2×10 を3本、皿タッピングねじ 2.3×6 を2本</li>
-      <li>ホビー純正のねじ（バックネジ）3本：取っ手に付いているものを使います</li>
+    <ul class="plain">
+      <li>① 固定パーツ（真ちゅうのナット入り）と、M2×6 のねじ3本</li>
+      <li>② サムターンの部品（先に金属の四角い軸があります）</li>
+      <li>③ 台（リングとアーチ）</li>
+      <li>④ 台のカバー</li>
+      <li>⑤ M2×10 のねじ3本</li>
+      <li>⑥ 皿タッピングねじ 2.3×6 を2本</li>
+      <li>ほかに、ホビー純正のねじ（バックネジ）3本：取っ手に付いているものを使います</li>
     </ul>
   </section>
   <section class="card" aria-labelledby="tools-h">
@@ -218,6 +228,18 @@ figcaption { font-size: 13px; line-height: 1.45; color: var(--muted); }
       <li>プラスドライバー（細いもの）</li>
     </ul>
   </section>
+  <figure class="parts-fig">
+    <button class="ph wide" type="button" aria-label="大きく見る：部品をすべて並べたところ"><img src="img/p15.jpg" alt="部品をすべて並べたところ。番号は使う部品の一覧の番号" loading="lazy">
+      <svg class="marks" viewBox="0 0 2000 1500" preserveAspectRatio="none" aria-hidden="true">
+        <g class="pin"><circle cx="255" cy="255" r="58"/><text x="255" y="255">1</text></g>
+        <g class="pin"><circle cx="190" cy="840" r="58"/><text x="190" y="840">2</text></g>
+        <g class="pin"><circle cx="1208" cy="367" r="58"/><text x="1208" y="367">3</text></g>
+        <g class="pin"><circle cx="1917" cy="450" r="58"/><text x="1917" y="450">4</text></g>
+        <g class="pin"><circle cx="717" cy="1333" r="58"/><text x="717" y="1333">5</text></g>
+        <g class="pin"><circle cx="1667" cy="1175" r="58"/><text x="1667" y="1175">6</text></g>
+      </svg></button>
+    <figcaption>番号は「使う部品」の番号です。ホビー純正のねじは、取っ手に付いているので写っていません。</figcaption>
+  </figure>
 </div>
 
 <section class="part" aria-labelledby="s-desk">
@@ -427,6 +449,7 @@ figcaption { font-size: 13px; line-height: 1.45; color: var(--muted); }
       copy.removeAttribute('aria-label');
       copy.setAttribute('tabindex', '-1');
       slot.replaceChildren(copy);
+      slot.classList.toggle('wide', ph.classList.contains('wide'));
       lb.hidden = false;
       closeBtn.focus();
     });
