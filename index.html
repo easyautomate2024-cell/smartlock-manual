@@ -101,6 +101,7 @@ ul.plain { list-style: none; padding-left: 0; }
 .lead { margin: 2px 0 0; font-size: 17px; font-weight: 700; line-height: 1.6; }
 .note { margin: 0; font-size: 14px; color: var(--muted); }
 mark.pend { background: var(--pend); color: var(--pend-ink); padding: 0 6px; border-radius: 4px; font-weight: 700; font-size: 13px; }
+.nw, mark.pend { white-space: nowrap; }
 .tip { margin: 6px 0 0; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; font-size: 15px; line-height: 1.65; }
 .tip strong { color: var(--accent); margin-right: .5em; }
 
@@ -193,7 +194,7 @@ figcaption { font-size: 13px; line-height: 1.45; color: var(--muted); }
 <div class="wrap">
 
 <header class="top">
-  <p class="eyebrow">mono labo ・ 2026-12-01</p>
+  <p class="eyebrow">mono labo ・ 2026-12-14</p>
   <h1>スマートロックベース 取り付け説明書</h1>
   <p class="lede">Hobby 495UL のドアに、SwitchBot ロック Ultra を取り付けます。</p>
   <p class="hint">写真はタップすると大きく見られます。</p>
@@ -203,7 +204,7 @@ figcaption { font-size: 13px; line-height: 1.45; color: var(--muted); }
   <h2 id="notice-h">はじめにお読みください</h2>
   <ul>
     <li>この台は、3Dプリントで作った手作りの品です。最後まで解錠しきれないことは、ほぼ無くなりましたが、念のため、外に出るときは鍵を持って出てください。</li>
-    <li>動きがおかしいときは、まず SwitchBot アプリで校正し直してください。</li>
+    <li>動きがおかしいときは、まず手順10〜12のとおりに、SwitchBot アプリで校正し直してください。</li>
     <li>写真は 495UL のドアで撮りました。540UL はドアの開きが左右逆なので、左右を入れ替えて見てください。</li>
   </ul>
 </section>
@@ -407,13 +408,82 @@ figcaption { font-size: 13px; line-height: 1.45; color: var(--muted); }
         <p class="lead">電池を入れて、本体の前カバーを戻します。</p>
       </div>
     </li>
+  </ol>
+</section>
 
-    <li class="step text-only">
+<section class="part" aria-labelledby="s-app">
+  <h2 class="band" id="s-app">アプリで（校正）</h2>
+  <ol class="steps" role="list" start="10">
+    <li class="step">
       <div class="say">
         <span class="num">10</span>
-        <p class="lead">SwitchBot アプリで、ロックの校正をします。</p>
-        <p class="note">施錠の位置と解錠の位置を、それぞれ決めます。やり方は、SwitchBot の説明書のとおりです。</p>
-        <p class="tip"><strong>コツ</strong>施錠の位置を決めるときは、本体のつまみを施錠の向きに少し回し、軽く力をかけたまま、アプリのボタンを押します。解錠の位置も同じように、解錠の向きに少し回して押します。</p>
+        <p class="lead">ドアを開けた状態で、SwitchBot アプリの<span class="nw">「解錠・施錠位置を記録」</span>を開き、<span class="nw">「手動記録」</span>を選びます。</p>
+        <p class="note">「解錠・施錠位置を記録」は、ロックの画面の右上の歯車を押すと出てきます。画面は、2026年12月の SwitchBot アプリのものです。</p>
+      </div>
+      <div class="photos">
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：右上の歯車を押す"><img src="img/p16.jpg" alt="アプリのロックの画面。右上に歯車のボタンがある" loading="lazy">
+            <svg class="marks" viewBox="0 0 1500 2000" preserveAspectRatio="none" aria-hidden="true">
+              <circle class="halo" cx="1380" cy="134" r="112"/><circle class="ring" cx="1380" cy="134" r="112"/>
+            </svg></button>
+          <figcaption>右上の歯車を押す</figcaption>
+        </figure>
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：「解錠・施錠位置を記録」を開く"><img src="img/p17.jpg" alt="アプリの設定の画面。詳細設定、クイックキー設定、アラート、自動施錠、解錠・施錠位置を記録が並んでいる" loading="lazy">
+            <svg class="marks" viewBox="0 0 1500 2000" preserveAspectRatio="none" aria-hidden="true">
+              <rect class="halo" x="48" y="1680" width="1404" height="265" rx="30"/><rect class="ring" x="48" y="1680" width="1404" height="265" rx="30"/>
+            </svg></button>
+          <figcaption><span class="nw">「解錠・施錠位置を記録」</span>を開く</figcaption>
+        </figure>
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：「手動記録」を選ぶ"><img src="img/p18.jpg" alt="アプリの「解錠・施錠位置を記録」の画面。上に自動記録、下に手動記録がある" loading="lazy">
+            <svg class="marks" viewBox="0 0 1500 2000" preserveAspectRatio="none" aria-hidden="true">
+              <rect class="halo" x="48" y="798" width="1404" height="504" rx="44"/><rect class="ring" x="48" y="798" width="1404" height="504" rx="44"/>
+            </svg></button>
+          <figcaption>「手動記録」を選ぶ</figcaption>
+        </figure>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="say">
+        <span class="num">11</span>
+        <p class="lead">本体のつまみを回して、デッドボルトを完全に出し（施錠の位置）、<span class="nw">「次へ」</span>を押します。</p>
+        <p class="tip"><strong>コツ</strong>つまみを施錠の向きに少し回し、軽く力をかけたまま「次へ」を押します。</p>
+      </div>
+      <div class="photos">
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：施錠の位置で「次へ」"><img src="img/p19.jpg" alt="アプリの画面。サムターンを回して、デッドボルトが完全に押し出されます、とある。下に「次へ」のボタン" loading="lazy">
+            <svg class="marks" viewBox="0 0 1500 2000" preserveAspectRatio="none" aria-hidden="true">
+              <rect class="halo" x="48" y="1724" width="1404" height="250" rx="60"/><rect class="ring" x="48" y="1724" width="1404" height="250" rx="60"/>
+            </svg></button>
+          <figcaption>デッドボルトを出して「次へ」</figcaption>
+        </figure>
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：つまみに力をかけたまま押す"><img src="img/p20.jpg" alt="ドアを開けたまま、本体のつまみを手で回している" loading="lazy"></button>
+          <figcaption>つまみに軽く力をかけたまま押す</figcaption>
+        </figure>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="say">
+        <span class="num">12</span>
+        <p class="lead">つまみを回して、デッドボルトを引っ込め（解錠の位置）、<span class="nw">「施錠テスト」</span>を押します。</p>
+        <p class="tip"><strong>コツ</strong>解錠の位置は、取っ手を持って、解錠の向きに少しずらし、軽く力をかけたまま押します。</p>
+      </div>
+      <div class="photos">
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：解錠の位置で「施錠テスト」"><img src="img/p21.jpg" alt="アプリの画面。デッドボルトが引っ込んだ位置までサムターンを回してください、とある。下に「施錠テスト」のボタン" loading="lazy">
+            <svg class="marks" viewBox="0 0 1500 2000" preserveAspectRatio="none" aria-hidden="true">
+              <rect class="halo" x="48" y="1724" width="1404" height="250" rx="60"/><rect class="ring" x="48" y="1724" width="1404" height="250" rx="60"/>
+            </svg></button>
+          <figcaption>引っ込めて<span class="nw">「施錠テスト」</span></figcaption>
+        </figure>
+        <figure>
+          <button class="ph" type="button" aria-label="大きく見る：取っ手を持って少しずらす"><img src="img/p22.jpg" alt="本体の横から出ている取っ手を、手で持っている" loading="lazy"></button>
+          <figcaption>取っ手を持って、少しずらす</figcaption>
+        </figure>
       </div>
     </li>
   </ol>
@@ -421,7 +491,7 @@ figcaption { font-size: 13px; line-height: 1.45; color: var(--muted); }
 
 <footer class="foot">
   <p>mono labo</p>
-  <p>2026-12-01</p>
+  <p>2026-12-14</p>
 </footer>
 
 </div>
